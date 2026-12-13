@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniTools - Free Online Tools</title>
+
+<style>
+:root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #777;
+    --border: #e5e5e5;
+    --accent: #2563eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--card);
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px 60px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.tool-card h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.tool-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+textarea:focus, input:focus {
+    border-color: var(--accent);
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.results {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.timer-display {
+    font-size: 42px;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mini<span>Tools</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#tools">Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Simple Tools. Better Workflow.</h1>
+    <p>Free online tools for writing, calculations and productivity.</p>
+</section>
+
+<main class="container" id="tools">
+
+<div class="tools-grid">
+
+<!-- TOOL 1: WORD COUNTER -->
+
+<section class="tool-card">
+    <h2>Word Counter</h2>
+    <p>Count words, characters, sentences and paragraphs.</p>
+
+    <textarea id="textInput"
+    placeholder="Enter or paste your text here..."
+    oninput="countWords()"></textarea>
+
+    <div class="results" id="wordResults">
+        Words: 0<br>
+        Characters: 0<br>
+        Sentences: 0<br>
+        Paragraphs: 0
+    </div>
+</section>
+
+
+<!-- TOOL 2: PERCENTAGE CALCULATOR -->
+
+<section class="tool-card">
+    <h2>Percentage Calculator</h2>
+    <p>Calculate a percentage of any given number.</p>
+
+    <input type="number" id="percent"
+    placeholder="Enter percentage">
+
+    <input type="number" id="number"
+    placeholder="Enter number">
+
+    <button onclick="calculatePercentage()">
+        Calculate
+    </button>
+
+    <div class="results" id="percentResult">
+        Result: 0
+    </div>
+</section>
+
+
+<!-- TOOL 3: COUNTDOWN TIMER -->
+
+<section class="tool-card">
+    <h2>Countdown Timer</h2>
+    <p>Set a timer for focused work or short breaks.</p>
+
+    <input type="number" id="minutes"
+    placeholder="Minutes" min="0">
+
+    <input type="number" id="seconds"
+    placeholder="Seconds" min="0" max="59">
+
+    <div class="timer-display" id="timerDisplay">
+        00:00
+    </div>
+
+    <div class="timer-buttons">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+    © 2026 MiniTools. Free online tools.
+</footer>
+
+
+<script>
+
+// TOOL 1: WORD COUNTER
+
+function countWords() {
+
+    const text = document.getElementById("textInput").value;
+
+    const words = text.trim()
+        ? text.trim().split(/\s+/).length
+        : 0;
+
+    const characters = text.length;
+
+    const sentences = text.trim()
+        ? (text.match(/[.!?]+/g) || []).length
+        : 0;
+
+    const paragraphs = text.trim()
+        ? text.trim().split(/\n\s*\n/).length
+        : 0;
+
+    document.getElementById("wordResults").innerHTML = `
+        Words: ${words}<br>
+        Characters: ${characters}<br>
+        Sentences: ${sentences}<br>
+        Paragraphs: ${paragraphs}
+    `;
+}
+
+
+// TOOL 2: PERCENTAGE CALCULATOR
+
+function calculatePercentage() {
+
+    const percentage = Number(
+        document.getElementById("percent").value
+    );
+
+    const number = Number(
+        document.getElementById("number").value
+    );
+
+    if (
+        document.getElementById("percent").value === "" ||
+        document.getElementById("number").value === ""
+    ) {
+        alert("Please enter both values.");
+        return;
+    }
+
+    const result = (percentage / 100) * number;
+
+    document.getElementById("percentResult").innerHTML =
+        `Result: <strong>${result.toLocaleString(
+            undefined,
+            { maximumFractionDigits: 4 }
+        )}</strong>`;
+}
+
+
+// TOOL 3: COUNTDOWN TIMER
+
+let timerInterval = null;
+let remainingTime = 0;
+
+function updateDisplay() {
+
+    const mins = Math.floor(remainingTime / 60);
+    const secs = remainingTime % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" +
+        String(secs).padStart(2, "0");
+}
+
+function startTimer() {
+
+    if (timerInterval !== null) return;
+
+    if (remainingTime <= 0) {
+
+        const mins = Number(
+            document.getElementById("minutes").value
+        );
+
+        const secs = Number(
+            document.getElementById("seconds").value
+        );
+
+        if (
+            document.getElementById("minutes").value === "" &&
+            document.getElementById("seconds").value === ""
+        ) {
+            alert("Enter a timer duration.");
+            return;
+        }
+
+        if (
+            !Number.isInteger(mins) ||
+            !Number.isInteger(secs) ||
+            mins < 0 ||
+            secs < 0 ||
+            secs > 59 ||
+            (mins === 0 && secs === 0)
+        ) {
+            alert("Enter valid minutes and seconds.");
+            return;
+        }
+
+        remainingTime = mins * 60 + secs;
+    }
+
+    updateDisplay();
+
+    timerInterval = setInterval(() => {
+
+        if (remainingTime > 0) {
+            remainingTime--;
+            updateDisplay();
+        }
+
+        if (remainingTime <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            alert("Time is up!");
+        }
+
+    }, 1000);
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+
+    pauseTimer();
+
+    remainingTime = 0;
+
+    document.getElementById("minutes").value = "";
+    document.getElementById("seconds").value = "";
+
+    updateDisplay();
+}
+
+</script>
+
+</body>
+</html>
