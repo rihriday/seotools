@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Advanced SEO tools for keyword analysis, SERP optimization, heading audits, structured data and robots.txt generation.">
+<title>Advanced SEO Tools | MiniTools</title>
+
+<style>
+:root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #737373;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --soft: #eff6ff;
+    --green: #15803d;
+    --red: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1050px;
+    padding: 20px;
+    margin: auto;
+}
+
+.tool {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    scroll-margin-top: 20px;
+}
+
+.tool h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: var(--text);
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--soft);
+    border-color: var(--accent);
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.secondary {
+    background: #e5e7eb;
+    color: #171717;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.metric {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.metric span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.result {
+    margin-top: 18px;
+    background: var(--bg);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #dcfce7;
+    color: var(--green);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.warning {
+    background: #fee2e2;
+    color: var(--red);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--bg);
+}
+
+.serp {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 18px;
+    font-family: Arial, sans-serif;
+}
+
+.serp-url {
+    color: #188038;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.serp-title {
+    color: #1a0dab;
+    font-size: 20px;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.serp-description {
+    font-size: 14px;
+    color: #4d5156;
+    line-height: 1.5;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.heading-row {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.heading-row strong {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .tool {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mini<span>Tools</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Advanced SEO Tools</h1>
+    <p>Analyze keywords, optimize content and create technical SEO resources.</p>
+</section>
+
+<main class="container">
+
+<!-- TOOL 1: SERP OPTIMIZER -->
+
+<section class="tool" id="serp">
+<h2>01. SERP Snippet Optimizer</h2>
+<p class="description">
+Create and preview search snippets. Check character counts and estimated pixel widths.
+</p>
+
+<label for="pageTitle">SEO Title</label>
+<input id="pageTitle" placeholder="Enter your SEO title" oninput="updateSERP()">
+
+<div class="metrics">
+    <div class="metric">
+        <strong id="titleCount">0</strong>
+        <span>Title characters</span>
+    </div>
+    <div class="metric">
+        <strong id="titlePixels">0</strong>
+        <span>Estimated pixels</span>
+    </div>
+</div>
+
+<label for="pageDescription">Meta Description</label>
+<textarea id="pageDescription"
+placeholder="Write your meta description..."
+oninput="updateSERP()"></textarea>
+
+<div class="metrics">
+    <div class="metric">
+        <strong id="descCount">0</strong>
+        <span>Description characters</span>
+    </div>
+    <div class="metric">
+        <strong id="descPixels">0</strong>
+        <span>Estimated pixels</span>
+    </div>
+</div>
+
+<label for="pageURL">Display URL</label>
+<input id="pageURL" placeholder="example.com/seo-tools" oninput="updateSERP()">
+
+<div class="serp">
+    <div class="serp-url" id="previewURL">example.com/seo-tools</div>
+    <div class="serp-title" id="previewTitle">Your SEO title will appear here</div>
+    <div class="serp-description" id="previewDescription">
+        Your meta description will appear here.
+    </div>
+</div>
+</section>
+
+
+<!-- TOOL 2: KEYWORD ANALYZER -->
+
+<section class="tool" id="keywords">
+<h2>02. Keyword Density Analyzer</h2>
+<p class="description">
+Analyze keyword frequency, density and repeated phrases in written content.
+</p>
+
+<label for="keywordText">Paste Content</label>
+<textarea id="keywordText" style="min-height:180px"
+placeholder="Paste your product description, article or website content..."></textarea>
+
+<div class="grid-two">
+    <div>
+        <label for="targetKeyword">Target Keyword (optional)</label>
+        <input id="targetKeyword" placeholder="e.g. wireless keyboard">
+    </div>
+    <div>
+        <label for="minWord">Minimum Word Length</label>
+        <input type="number" id="minWord" value="2" min="1" max="20">
+    </div>
+</div>
+
+<button onclick="analyzeKeywords()">Analyze Keywords</button>
+
+<div id="keywordOutput" class="result" aria-live="polite">
+    Analysis results will appear here.
+</div>
+</section>
+
+
+<!-- TOOL 3: HEADING AUDITOR -->
+
+<section class="tool" id="headings">
+<h2>03. Heading Structure Auditor</h2>
+<p class="description">
+Inspect H1 to H6 tags, identify heading gaps and review heading hierarchy.
+</p>
+
+<label for="headingHTML">Paste HTML Source Code</label>
+<textarea id="headingHTML" style="min-height:180px"
+placeholder="<h1>Main Heading</h1><h2>Section Heading</h2>"></textarea>
+
+<button onclick="auditHeadings()">Audit Headings</button>
+
+<div id="headingOutput" class="result" aria-live="polite">
+    Heading audit results will appear here.
+</div>
+</section>
+
+
+<!-- TOOL 4: SCHEMA GENERATOR -->
+
+<section class="tool" id="schema">
+<h2>04. Schema Markup Generator</h2>
+<p class="description">
+Generate JSON-LD structured data for common website content types.
+</p>
+
+<label for="schemaType">Schema Type</label>
+<select id="schemaType" onchange="buildSchemaForm()">
+    <option value="Article">Article</option>
+    <option value="Product">Product</option>
+    <option value="LocalBusiness">Local Business</option>
+</select>
+
+<div id="schemaFields"></div>
+
+<button onclick="generateSchema()">Generate JSON-LD</button>
+<button class="secondary" onclick="copySchema()">Copy JSON-LD</button>
+
+<div id="schemaOutput" class="result" aria-live="polite">
+    Generated schema will appear here.
+</div>
+</section>
+
+
+<!-- TOOL 5: ROBOTS GENERATOR -->
+
+<section class="tool" id="robots">
+<h2>05. Robots.txt Generator</h2>
+<p class="description">
+Create crawler directives and sitemap references for a website.
+</p>
+
+<label for="robotAgent">User Agent</label>
+<select id="robotAgent">
+    <option value="*">All Search Engine Crawlers (*)</option>
+    <option value="Googlebot">Googlebot</option>
+    <option value="Bingbot">Bingbot</option>
+</select>
+
+<div class="grid-two">
+    <div>
+        <label for="allowPaths">Allow Paths (one per line)</label>
+        <textarea id="allowPaths" placeholder="/&#10;/products/&#10;/blog/"></textarea>
+    </div>
+    <div>
+        <label for="disallowPaths">Disallow Paths (one per line)</label>
+        <textarea id="disallowPaths" placeholder="/admin/&#10;/private/&#10;/cart/"></textarea>
+    </div>
+</div>
+
+<label for="sitemapURL">Sitemap URL (optional)</label>
+<input id="sitemapURL" placeholder="https://example.com/sitemap.xml">
+
+<button onclick="generateRobots()">Generate Robots.txt</button>
+<button class="secondary" onclick="downloadRobots()">Download File</button>
+
+<div id="robotsOutput" class="result" aria-live="polite">
+    Your robots.txt file will appear here.
+</div>
+</section>
+
+</main>
+
+<footer>
+    MiniTools | Advanced SEO Utilities
+</footer>
+
+
+<script>
+
+// ----------------------------------
+// TOOL 1: SERP SNIPPET OPTIMIZER
+// ----------------------------------
+
+const pixelCanvas = document.createElement("canvas");
+const pixelContext = pixelCanvas.getContext("2d");
+
+function measurePixels(text, font) {
+    pixelContext.font = font;
+    return Math.round(pixelContext.measureText(text).width);
+}
+
+function updateSERP() {
+
+    const title = document.getElementById("pageTitle").value;
+    const description = document.getElementById("pageDescription").value;
+    const url = document.getElementById("pageURL").value;
+
+    document.getElementById("titleCount").textContent = title.length;
+    document.getElementById("descCount").textContent = description.length;
+
+    document.getElementById("titlePixels").textContent =
+        measurePixels(title, "20px Arial");
+
+    document.getElementById("descPixels").textContent =
+        measurePixels(description, "14px Arial");
+
+    document.getElementById("previewTitle").textContent =
+        title || "Your SEO title will appear here";
+
+    document.getElementById("previewDescription").textContent =
+        description || "Your meta description will appear here.";
+
+    document.getElementById("previewURL").textContent =
+        url || "example.com/seo-tools";
+}
+
+
+// ----------------------------------
+// TOOL 2: KEYWORD DENSITY ANALYZER
+// ----------------------------------
+
+const stopWords = new Set([
+    "the","a","an","and","or","but","is","are","was","were",
+    "to","of","in","on","for","with","by","from","at","as",
+    "it","this","that","these","those","be","been","being",
+    "has","have","had","do","does","did","can","will","would",
+    "should","could","your","our","their","its","not","if",
+    "than","then","also","more","most","some","any","all"
+]);
+
+function tokenize(text) {
+    return text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function analyzeKeywords() {
+
+    const text = document.getElementById("keywordText").value;
+    const target = document.getElementById("targetKeyword")
+        .value.trim().toLocaleLowerCase();
+
+    const minLength = Number(document.getElementById("minWord").value);
+
+    if (!text.trim()) {
+        alert("Please enter some content.");
+        return;
+    }
+
+    if (!Number.isInteger(minLength) || minLength < 1 || minLength > 20) {
+        alert("Enter a minimum word length between 1 and 20.");
+        return;
+    }
+
+    const words = tokenize(text);
+    const total = words.length;
+    const frequencies = {};
+
+    words.forEach(word => {
+        if (word.length >= minLength && !stopWords.has(word)) {
+            frequencies[word] = (frequencies[word] || 0) + 1;
+        }
+    });
+
+    const sorted = Object.entries(frequencies)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 20);
+
+    const density = countPhrase(text, target);
+
+    let html = `
+        <div class="metrics">
+            <div class="metric">
+                <strong>${total}</strong>
+                <span>Total words</span>
+            </div>
+            <div class="metric">
+                <strong>${new Set(words).size}</strong>
+                <span>Unique words</span>
+            </div>
+            <div class="metric">
+                <strong>${Object.keys(frequencies).length}</strong>
+                <span>Analyzed terms</span>
+            </div>
+        </div>
+    `;
+
+    if (target) {
+        html += `
+            <h3 style="margin-top:20px">Target Keyword Analysis</h3>
+            <p style="margin-top:10px">
+                Keyword: <strong>${escapeHTML(target)}</strong>
+            </p>
+            <p>Occurrences: <strong>${density.count}</strong></p>
+            <p>Phrase density: <strong>${total ? (density.count / total * 100).toFixed(2) : 0}%</strong></p>
+        `;
+    }
+
+    html += `
+        <h3 style="margin-top:20px">Top Keywords</h3>
+        <table>
+            <tr>
+                <th>Keyword</th>
+                <th>Frequency</th>
+                <th>Density</th>
+            </tr>
+    `;
+
+    sorted.forEach(([word, count]) => {
+        html += `
+            <tr>
+                <td>${escapeHTML(word)}</td>
+                <td>${count}</td>
+                <td>${(count / total * 100).toFixed(2)}%</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+
+    html += buildPhraseTable(words, total);
+
+    document.getElementById("keywordOutput").innerHTML = html;
+}
+
+function countPhrase(text, phrase) {
+    if (!phrase) return { count: 0 };
+
+    const normalized = tokenize(text).join(" ");
+    const target = tokenize(phrase).join(" ");
+
+    if (!target) return { count: 0 };
+
+    const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const matches = normalized.match(
+        new RegExp("(^| )" + escaped + "(?= |$)", "g")
+    );
+
+    return { count: matches ? matches.length : 0 };
+}
+
+function buildPhraseTable(words, total) {
+
+    let phrases = {};
+
+    for (let n = 2; n <= 3; n++) {
+        for (let i = 0; i <= words.length - n; i++) {
+            const phrase = words.slice(i, i + n).join(" ");
+
+            if (phrase.split(" ").some(w => stopWords.has(w))) continue;
+
+            phrases[phrase] = (phrases[phrase] || 0) + 1;
+        }
+    }
+
+    const top = Object.entries(phrases)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 15);
+
+    return `
+        <h3 style="margin-top:20px">Repeated Phrases</h3>
+        <table>
+            <tr><th>Phrase</th><th>Occurrences</th></tr>
+            ${top.map(([phrase, count]) =>
+                `<tr><td>${escapeHTML(phrase)}</td><td>${count}</td></tr>`
+            ).join("")}
+        </table>
+    `;
+}
+
+
+// ----------------------------------
+// TOOL 3: HEADING STRUCTURE AUDITOR
+// ----------------------------------
+
+function auditHeadings() {
+
+    const source = document.getElementById("headingHTML").value;
+
+    if (!source.trim()) {
+        alert("Please paste HTML source code.");
+        return;
+    }
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(source, "text/html");
+
+    const headings = [...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")];
+
+    const h1Count = headings.filter(h => h.tagName === "H1").length;
+
+    let issues = [];
+
+    if (h1Count === 0) issues.push("No H1 heading found.");
+    if (h1Count > 1) issues.push("Multiple H1 headings found.");
+
+    let previousLevel = 0;
+
+    headings.forEach((heading, index) => {
+
+        const level = Number(heading.tagName.substring(1));
+
+        if (previousLevel && level > previousLevel + 1) {
+            issues.push(
+                `${heading.tagName} skips a heading level after the previous heading.`
+            );
+        }
+
+        previousLevel = level;
+    });
+
+    const h1Texts = headings
+        .filter(h => h.tagName === "H1")
+        .map(h => h.textContent.trim());
+
+    if (new Set(h1Texts).size < h1Texts.length) {
+        issues.push("Duplicate H1 text found.");
+    }
+
+    let html = `
+        <div class="metrics">
+            <div class="metric">
+                <strong>${headings.length}</strong>
+                <span>Total headings</span>
+            </div>
+            <div class="metric">
+                <strong>${h1Count}</strong>
+                <span>H1 headings</span>
+            </div>
+            <div class="metric">
+                <strong>${issues.length}</strong>
+                <span>Detected issues</span>
+            </div>
+        </div>
+        <h3 style="margin-top:20px">Heading Hierarchy</h3>
+    `;
+
+    if (!headings.length) {
+        html += "<p>No headings were detected.</p>";
+    }
+
+    headings.forEach(h => {
+        const level = Number(h.tagName.substring(1));
+
+        html += `
+            <div class="heading-row" style="padding-left:${level * 12}px">
+                <strong>${h.tagName}</strong>
+                ${escapeHTML(h.textContent.trim() || "(Empty heading)")}
+            </div>
+        `;
+    });
+
+    html += `<h3 style="margin-top:20px">Audit Findings</h3>`;
+
+    if (!issues.length) {
+        html += `<p class="status">No basic hierarchy issues detected</p>`;
+    } else {
+        issues.forEach(issue => {
+            html += `<p style="margin-top:9px;color:var(--red)">• ${escapeHTML(issue)}</p>`;
+        });
+    }
+
+    document.getElementById("headingOutput").innerHTML = html;
+}
+
+
+// ----------------------------------
+// TOOL 4: SCHEMA MARKUP GENERATOR
+// ----------------------------------
+
+function buildSchemaForm() {
+
+    const type = document.getElementById("schemaType").value;
+
+    const fields = {
+        Article: [
+            ["headline", "Headline"],
+            ["description", "Description"],
+            ["author", "Author Name"],
+            ["datePublished", "Publication Date"],
+            ["dateModified", "Modified Date"],
+            ["image", "Image URL"],
+            ["url", "Article URL"]
+        ],
+        Product: [
+            ["name", "Product Name"],
+            ["description", "Description"],
+            ["image", "Image URL"],
+            ["sku", "SKU"],
+            ["brand", "Brand Name"],
+            ["price", "Price"],
+            ["currency", "Currency (e.g. USD)"],
+            ["availability", "Availability"]
+        ],
+        LocalBusiness: [
+            ["name", "Business Name"],
+            ["description", "Description"],
+            ["url", "Website URL"],
+            ["telephone", "Telephone"],
+            ["streetAddress", "Street Address"],
+            ["addressLocality", "City"],
+            ["addressRegion", "State / Region"],
+            ["postalCode", "Postal Code"],
+            ["addressCountry", "Country Code"]
+        ]
+    };
+
+    document.getElementById("schemaFields").innerHTML =
+        fields[type].map(([key, label]) => `
+            <label for="schema_${key}">${label}</label>
+            <input id="schema_${key}" data-key="${key}"
+            placeholder="Enter ${label}">
+        `).join("");
+}
+
+let generatedSchema = "";
+
+function generateSchema() {
+
+    const type = document.getElementById("schemaType").value;
+    const fields = document.querySelectorAll("#schemaFields input");
+
+    const data = {
+        "@context": "https://schema.org",
+        "@type": type
+    };
+
+    fields.forEach(field => {
+        const value = field.value.trim();
+        if (value) data[field.dataset.key] = value;
+    });
+
+    if (type === "Article") {
+        if (!data.headline || !data.author) {
+            alert("Headline and author are required.");
+            return;
+        }
+
+        data.author = {
+            "@type": "Person",
+            "name": data.author
+        };
+    }
+
+    if (type === "Product") {
+
+        if (!data.name || !data.price || !data.currency) {
+            alert("Product name, price and currency are required.");
+            return;
+        }
+
+        if (!/^\d+(\.\d+)?$/.test(data.price)) {
+            alert("Enter a valid numeric price.");
+            return;
+        }
+
+        const brand = data.brand;
+        const price = data.price;
+        const currency = data.currency;
+
+        delete data.brand;
+        delete data.price;
+        delete data.currency;
+        delete data.availability;
+
+        if (brand) {
+            data.brand = {
+                "@type": "Brand",
+                "name": brand
+            };
+        }
+
+        data.offers = {
+            "@type": "Offer",
+            "price": price,
+            "priceCurrency": currency
+        };
+
+        const availability = document.getElementById("schema_availability").value.trim();
+
+        if (availability) {
+            data.offers.availability = availability;
+        }
+    }
+
+    if (type === "LocalBusiness") {
+
+        if (!data.name || !data.addressLocality || !data.addressCountry) {
+            alert("Business name, city and country are required.");
+            return;
+        }
+
+        const address = {
+            "@type": "PostalAddress"
+        };
+
+        ["streetAddress", "addressLocality", "addressRegion",
+         "postalCode", "addressCountry"].forEach(key => {
+            if (data[key]) {
+                address[key] = data[key];
+                delete data[key];
+            }
+        });
+
+        data.address = address;
+    }
+
+    generatedSchema = JSON.stringify(data, null, 2);
+
+    document.getElementById("schemaOutput").innerHTML =
+        `<pre>${escapeHTML(
+            '<script type="application/ld+json">\n' +
+            generatedSchema +
+            '\n<\/script>'
+        )}</pre>`;
+}
+
+function copySchema() {
+
+    if (!generatedSchema) {
+        alert("Generate schema first.");
+        return;
+    }
+
+    copyText(
+        '<script type="application/ld+json">\n' +
+        generatedSchema +
+        '\n<\/script>'
+    );
+}
+
+
+// ----------------------------------
+// TOOL 5: ROBOTS.TXT GENERATOR
+// ----------------------------------
+
+let generatedRobots = "";
+
+function generateRobots() {
+
+    const agent = document.getElementById("robotAgent").value;
+
+    const allow = document.getElementById("allowPaths")
+        .value.split("\n").map(x => x.trim()).filter(Boolean);
+
+    const disallow = document.getElementById("disallowPaths")
+        .value.split("\n").map(x => x.trim()).filter(Boolean);
+
+    const sitemap = document.getElementById("sitemapURL").value.trim();
+
+    if (sitemap && !/^https?:\/\/\S+$/i.test(sitemap)) {
+        alert("Enter a valid absolute sitemap URL.");
+        return;
+    }
+
+    const validPath = path => path.startsWith("/") &&
+        !/[\r\n#]/.test(path);
+
+    if (![...allow, ...disallow].every(validPath)) {
+        alert("Every Allow and Disallow path must start with / and contain no line breaks or #.");
+        return;
+    }
+
+    let lines = [
+        "# Generated with MiniTools",
+        `User-agent: ${agent}`
+    ];
+
+    allow.forEach(path => lines.push(`Allow: ${path}`));
+    disallow.forEach(path => lines.push(`Disallow: ${path}`));
+
+    if (sitemap) {
+        lines.push("");
+        lines.push(`Sitemap: ${sitemap}`);
+    }
+
+    generatedRobots = lines.join("\n");
+
+    document.getElementById("robotsOutput").innerHTML =
+        `<pre>${escapeHTML(generatedRobots)}</pre>`;
+}
+
+function downloadRobots() {
+
+    if (!generatedRobots) {
+        alert("Generate robots.txt first.");
+        return;
+    }
+
+    const blob = new Blob([generatedRobots], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+
+    link.href = url;
+    link.download = "robots.txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+
+// ----------------------------------
+// SHARED FUNCTIONS
+// ----------------------------------
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function copyText(text) {
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(() => alert("Copied successfully."))
+            .catch(() => fallbackCopy(text));
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+        document.execCommand("copy");
+        alert("Copied successfully.");
+    } catch {
+        alert("Copy failed. Please copy the text manually.");
+    }
+
+    area.remove();
+}
+
+
+// INITIALIZE
+
+updateSERP();
+buildSchemaForm();
+
+</script>
+
+</body>
+</html>
